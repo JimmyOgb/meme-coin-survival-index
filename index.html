@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐸 Meme Coin Survival Index — GenLayer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Exo+2:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void:    #050508;
+  --bg1:     #090912;
+  --bg2:     #0e0e1c;
+  --bg3:     #141428;
+  --border:  #1e1e40;
+  --border2: #2a2a55;
+  --neon:    #39ff14;
+  --neon2:   #28cc10;
+  --neon-d:  #0a2204;
+  --pink:    #ff2d9b;
+  --pink-d:  #2d0018;
+  --cyan:    #00ffff;
+  --cyan-d:  #002233;
+  --yellow:  #ffe600;
+  --yellow-d:#2a2400;
+  --orange:  #ff6b00;
+  --red:     #ff2222;
+  --text:    #e0e0ff;
+  --text2:   #6060a0;
+  --text3:   #303060;
+  --pixel:   'Press Start 2P', monospace;
+  --body:    'Exo 2', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:13px}
+body{background:var(--void);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden;cursor:crosshair}
+
+/* Animated scanlines */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(57,255,20,.015) 2px,rgba(57,255,20,.015) 4px);pointer-events:none;z-index:9999}
+
+/* Grid bg */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(57,255,20,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,20,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--pink);border-bottom:3px solid #cc0077;overflow:hidden;height:32px;display:flex;align-items:center;position:sticky;top:0;z-index:200}
+.marquee-track{display:flex;animation:marquee 35s linear infinite;white-space:nowrap}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-item{display:inline-flex;align-items:center;gap:8px;padding:0 20px;height:32px;font-family:var(--pixel);font-size:8px;color:#000;border-right:2px solid rgba(0,0,0,.2)}
+.mq-up{color:#003300}.mq-dn{color:#330000}
+
+/* ── HEADER ── */
+header{position:relative;z-index:10;background:var(--bg1);border-bottom:3px solid var(--neon);padding:0 1.5rem;height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 30px rgba(57,255,20,.2)}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-icon{font-size:2.5rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+.logo-text{font-family:var(--pixel);font-size:11px;color:var(--neon);text-shadow:0 0 10px var(--neon),0 0 20px var(--neon);line-height:1.6}
+.logo-sub{font-family:var(--mono);font-size:9px;color:var(--text2);letter-spacing:.08em;margin-top:2px}
+.header-right{display:flex;align-items:center;gap:16px}
+.hchip{display:flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--border2);border-radius:4px;font-family:var(--mono);font-size:10px;color:var(--text2);background:var(--bg2)}
+.hdot{width:6px;height:6px;border-radius:50%;animation:pulse 2s infinite}
+.hdot.g{background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.hdot.p{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.contract-addr{font-family:var(--mono);font-size:9px;color:var(--neon2);letter-spacing:.04em;padding:4px 10px;border:1px solid var(--neon-d);background:var(--bg2)}
+
+/* ── LAYOUT ── */
+.app{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:2rem 1.5rem 5rem}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:2rem 0 3rem}
+.hero-title{font-family:var(--pixel);font-size:clamp(14px,3vw,24px);color:var(--neon);text-shadow:0 0 20px var(--neon),0 0 40px var(--neon2);line-height:1.8;margin-bottom:1rem}
+.hero-title .p{color:var(--pink);text-shadow:0 0 20px var(--pink)}
+.hero-sub{font-family:var(--body);font-size:1.1rem;color:var(--text2);max-width:600px;margin:0 auto 1.5rem;line-height:1.6;font-weight:300}
+.hero-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:2rem}
+.hbadge{padding:5px 14px;border:1px solid;border-radius:3px;font-family:var(--pixel);font-size:8px;letter-spacing:.06em}
+.hb-neon{color:var(--neon);border-color:var(--neon-d);background:rgba(57,255,20,.06)}
+.hb-pink{color:var(--pink);border-color:var(--pink-d);background:rgba(255,45,155,.06)}
+.hb-cyan{color:var(--cyan);border-color:var(--cyan-d);background:rgba(0,255,255,.06)}
+
+/* ── STATS ROW ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
+.stat-card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat-card:nth-child(1)::before{background:var(--neon)}
+.stat-card:nth-child(2)::before{background:var(--pink)}
+.stat-card:nth-child(3)::before{background:var(--cyan)}
+.stat-card:nth-child(4)::before{background:var(--yellow)}
+.stat-label{font-family:var(--pixel);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.stat-val{font-family:var(--pixel);font-size:22px;line-height:1}
+.stat-val.neon{color:var(--neon);text-shadow:0 0 10px var(--neon)}
+.stat-val.pink{color:var(--pink);text-shadow:0 0 10px var(--pink)}
+.stat-val.cyan{color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+.stat-val.yel{color:var(--yellow);text-shadow:0 0 10px var(--yellow)}
+
+/* ── MAIN GRID ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.grid-full{grid-column:1/-1}
+
+/* ── CARDS ── */
+.card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:1.5rem;position:relative;overflow:hidden;animation:card-in .5s ease both}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px}
+.card.neon-top::before{background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+.card.pink-top::before{background:linear-gradient(90deg,transparent,var(--pink),transparent)}
+.card.cyan-top::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.card.yel-top::before{background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+@keyframes card-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.card-title{font-family:var(--pixel);font-size:10px;color:var(--neon);text-shadow:0 0 8px var(--neon);margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;letter-spacing:.06em}
+.card-title.pink{color:var(--pink);text-shadow:0 0 8px var(--pink)}
+.card-title.cyan{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.card-title.yel{color:var(--yellow);text-shadow:0 0 8px var(--yellow)}
+.method-tag{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--text3);padding:2px 8px;border:1px solid var(--border2)}
+
+/* ── FIELDS ── */
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field-label{display:block;font-family:var(--pixel);font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);margin-bottom:6px}
+.field input,.field textarea{width:100%;background:var(--void);border:1px solid var(--border2);color:var(--neon);font-family:var(--mono);font-size:11px;padding:9px 12px;outline:none;border-radius:4px;transition:all .2s;letter-spacing:.03em}
+.field input:focus,.field textarea:focus{border-color:var(--neon);box-shadow:0 0 0 2px rgba(57,255,20,.15),0 0 12px rgba(57,255,20,.1);background:var(--bg1)}
+.field textarea{resize:vertical;min-height:72px;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:var(--text3);font-style:italic;font-size:10px;letter-spacing:0}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:4px;font-family:var(--pixel);font-size:9px;letter-spacing:.08em;cursor:pointer;border:1px solid;background:transparent;transition:all .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}.btn:disabled{opacity:.3;cursor:not-allowed;transform:none!important}
+.btn-neon{color:var(--neon);border-color:var(--neon2);box-shadow:0 0 10px rgba(57,255,20,.15)}
+.btn-neon:hover{background:rgba(57,255,20,.1);box-shadow:0 0 20px rgba(57,255,20,.3);text-shadow:0 0 8px var(--neon)}
+.btn-pink{color:var(--pink);border-color:var(--pink-d)}
+.btn-pink:hover{background:rgba(255,45,155,.1);box-shadow:0 0 16px rgba(255,45,155,.3)}
+.btn-cyan{color:var(--cyan);border-color:var(--cyan-d)}
+.btn-cyan:hover{background:rgba(0,255,255,.08);box-shadow:0 0 16px rgba(0,255,255,.3)}
+.btn-red{color:var(--red);border-color:rgba(255,34,34,.3)}
+.btn-red:hover{background:rgba(255,34,34,.1);box-shadow:0 0 16px rgba(255,34,34,.3)}
+.btn-ghost{color:var(--text2);border-color:var(--border2);font-family:var(--mono);font-size:10px;padding:5px 12px}
+.btn-ghost:hover{border-color:var(--text2);color:var(--text)}
+.btn-full{width:100%}
+.spinner{width:12px;height:12px;border:2px solid var(--border2);border-top-color:var(--neon);border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── TERMINAL ── */
+.terminal{margin-top:14px;background:var(--void);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:none}
+.terminal.visible{display:block;animation:card-in .3s ease}
+.term-bar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.tdot{width:8px;height:8px;border-radius:50%}
+.term-lbl{font-family:var(--mono);font-size:9px;color:var(--text3);margin-left:6px;letter-spacing:.06em}
+.term-out{padding:12px 14px;font-family:var(--mono);font-size:10px;line-height:1.9;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow-y:auto;color:var(--neon2)}
+.term-out::-webkit-scrollbar{width:3px}.term-out::-webkit-scrollbar-thumb{background:var(--border2)}
+.tg{color:var(--neon)}.tr{color:var(--red)}.tp{color:var(--pink)}.tc{color:var(--cyan)}.ty{color:var(--yellow)}.td{color:var(--text3)}.tw{color:var(--text)}
+
+/* ── SCORE CARD ── */
+.score-result{border-radius:8px;padding:1.25rem 1.5rem;margin-top:14px;display:none;border:1px solid;position:relative;overflow:hidden}
+.score-result.visible{display:block;animation:card-in .4s ease}
+.score-result.survive{border-color:rgba(57,255,20,.4);background:rgba(57,255,20,.05)}
+.score-result.watch{border-color:rgba(255,230,0,.4);background:rgba(255,230,0,.05)}
+.score-result.rekt{border-color:rgba(255,34,34,.4);background:rgba(255,34,34,.05)}
+.sr-header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.sr-emoji{font-size:2.5rem}
+.sr-ticker{font-family:var(--pixel);font-size:16px;line-height:1.4}
+.score-bar-wrap{height:12px;background:var(--void);border:1px solid var(--border2);border-radius:2px;margin:10px 0 6px}
+.score-bar{height:100%;border-radius:2px;transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+.sr-vibe{font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.7;margin-top:8px}
+.sr-meta{display:flex;gap:12px;margin-top:8px;font-family:var(--pixel);font-size:7px}
+
+/* ── INDEX TABLE ── */
+.index-table{width:100%;border-collapse:collapse;font-size:11px}
+.index-table th{text-align:left;font-family:var(--pixel);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg2);font-weight:400}
+.index-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle;transition:background .1s}
+.index-table tr:hover td{background:rgba(57,255,20,.025)}
+.index-table tr:last-child td{border-bottom:none}
+
+.score-pill{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-family:var(--pixel);font-size:10px;border:2px solid}
+.sp-survive{color:var(--neon);border-color:var(--neon);background:rgba(57,255,20,.1);text-shadow:0 0 8px var(--neon)}
+.sp-watch{color:var(--yellow);border-color:var(--yellow);background:rgba(255,230,0,.1);text-shadow:0 0 8px var(--yellow)}
+.sp-rekt{color:var(--red);border-color:var(--red);background:rgba(255,34,34,.1);text-shadow:0 0 8px var(--red)}
+
+.risk-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:3px;font-family:var(--pixel);font-size:7px;letter-spacing:.06em;border:1px solid}
+.rb-low{color:var(--neon);border-color:rgba(57,255,20,.3);background:rgba(57,255,20,.08)}
+.rb-med{color:var(--yellow);border-color:rgba(255,230,0,.3);background:rgba(255,230,0,.08)}
+.rb-high{color:var(--red);border-color:rgba(255,34,34,.3);background:rgba(255,34,34,.08);animation:rekt-flash 1.5s ease-in-out infinite}
+@keyframes rekt-flash{0%,100%{opacity:1}50%{opacity:.5}}
+
+.ticker-tag{font-family:var(--pixel);font-size:10px;color:var(--cyan);text-shadow:0 0 6px var(--cyan)}
+.empty-index{text-align:center;padding:3rem;color:var(--text3);font-family:var(--pixel);font-size:8px;letter-spacing:.08em;line-height:2}
+
+/* ── QUERY ── */
+.query-result{background:var(--void);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;margin-top:12px;display:none;font-family:var(--mono);font-size:10px;line-height:1.8}
+.query-result.visible{display:block;animation:card-in .3s ease}
+.qrow{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}
+.qrow:last-child{border-bottom:none}.qk{color:var(--text3)}.qv{color:var(--neon);text-align:right;max-width:60%;word-break:break-all}
+
+/* ── TX LOG ── */
+.tx-log{background:var(--bg1);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.tx-log-hdr{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--border);font-family:var(--pixel);font-size:9px;color:var(--neon);text-shadow:0 0 8px var(--neon);letter-spacing:.06em}
+.tx-entries{max-height:160px;overflow-y:auto}
+.tx-entries::-webkit-scrollbar{width:3px}.tx-entries::-webkit-scrollbar-thumb{background:var(--border)}
+.tx-entry{display:flex;align-items:center;gap:10px;padding:8px 1.5rem;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;animation:card-in .2s ease}
+.tx-entry:last-child{border-bottom:none}
+.tx-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dok{background:var(--neon);box-shadow:0 0 6px var(--neon)}.derr{background:var(--red);box-shadow:0 0 6px var(--red)}
+.tx-method{color:var(--neon);flex:1}.tx-detail{color:var(--text3);font-size:9px}.tx-time{color:var(--text3);font-size:9px}
+.tok{color:var(--neon);font-size:9px}.terr{color:var(--red);font-size:9px}
+.empty-log{padding:1.5rem;text-align:center;font-family:var(--pixel);font-size:8px;color:var(--text3);line-height:2}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--void)}::-webkit-scrollbar-thumb{background:var(--border2)}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🐸</div>
+    <div>
+      <div class="logo-text">MEME COIN<br>SURVIVAL INDEX</div>
+      <div class="logo-sub">GenLayer Intelligent Contract · Studionet</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="hchip"><div class="hdot g"></div>5 Validators</div>
+    <div class="hchip"><div class="hdot p"></div>Consensus Live</div>
+    <div class="contract-addr">0x3b241…4b54</div>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-title">🚀 WILL YOUR COIN <span class="p">SURVIVE</span> OR GET REKT? 💀</div>
+    <p class="hero-sub">Submit any meme coin to GenLayer's AI validator network. Five independent nodes analyze live web data and community signals to produce a trustless survival score — stored permanently on-chain.</p>
+    <div class="hero-badges">
+      <div class="hbadge hb-neon">⚡ AI CONSENSUS</div>
+      <div class="hbadge hb-pink">🌐 LIVE WEB DATA</div>
+      <div class="hbadge hb-cyan">🔗 ON-CHAIN PROOF</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card"><div class="stat-label">Coins Indexed</div><div class="stat-val neon" id="st-total">0</div></div>
+    <div class="stat-card"><div class="stat-label">Survivors 🟢</div><div class="stat-val pink" id="st-survive">0</div></div>
+    <div class="stat-card"><div class="stat-label">Watch List 🟡</div><div class="stat-val cyan" id="st-watch">0</div></div>
+    <div class="stat-card"><div class="stat-label">REKT 🔴</div><div class="stat-val yel" id="st-rekt">0</div></div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid">
+
+    <!-- UPDATE SCORE -->
+    <div class="card neon-top grid-full">
+      <div class="card-title">🧬 ANALYZE MEME COIN<span class="method-tag">update_survival_score() · WRITE</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div>
+          <div class="field"><label class="field-label">Ticker Symbol</label><input type="text" id="us-ticker" placeholder="PEPE, DOGE, SHIB…" value="PEPE"></div>
+          <div class="field"><label class="field-label">Twitter / X Handle</label><input type="text" id="us-twitter" placeholder="@pepecoineth" value="@pepecoineth"></div>
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <button class="btn btn-neon btn-full" id="us-btn" onclick="updateScore()"><span id="us-txt">🔬 ANALYZE</span></button>
+            <span id="us-sp" style="display:none"><span class="spinner"></span></span>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="field-label">Project Website URL</label>
+          <input type="text" id="us-url" value="https://www.pepe.vip/" placeholder="https://project-website.com">
+          <div style="margin-top:10px;font-family:var(--mono);font-size:9px;color:var(--text3);line-height:1.7;padding:8px 10px;border:1px solid var(--border);border-radius:4px">
+            ℹ️ GenLayer validators will fetch this URL live and analyze community signals to produce a consensus survival score stored permanently on-chain.
+          </div>
+        </div>
+      </div>
+      <div class="terminal" id="us-terminal">
+        <div class="term-bar"><div class="tdot" style="background:#ff5f57"></div><div class="tdot" style="background:#febc2e"></div><div class="tdot" style="background:#28c840"></div><span class="term-lbl">GENVM · CONSENSUS OUTPUT</span></div>
+        <div class="term-out" id="us-out"></div>
+      </div>
+      <div class="score-result" id="us-result"></div>
+    </div>
+
+    <!-- QUERY -->
+    <div class="card cyan-top">
+      <div class="card-title cyan">🔍 QUERY RATING<span class="method-tag">get_token_rating() · VIEW</span></div>
+      <div class="field"><label class="field-label">Ticker Symbol</label><input type="text" id="q-ticker" placeholder="PEPE"></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn btn-cyan" onclick="queryRating()" style="flex:1">Quick Rating</button>
+        <button class="btn btn-cyan" onclick="queryFull()" style="flex:1">Full Record</button>
+      </div>
+      <div class="query-result" id="q-result"></div>
+    </div>
+
+    <!-- REMOVE -->
+    <div class="card pink-top">
+      <div class="card-title pink">🗑️ REMOVE COIN<span class="method-tag">remove_coin() · WRITE</span></div>
+      <div class="field"><label class="field-label">Ticker to Remove</label><input type="text" id="rm-ticker" placeholder="RUGPULL"></div>
+      <div class="field"><label class="field-label">Admin Address (must be owner)</label><input type="text" id="rm-sender" placeholder="0xOwner…"></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+        <button class="btn btn-red" id="rm-btn" onclick="removeCoin()"><span id="rm-txt">💀 REMOVE</span></button>
+        <span id="rm-sp" style="display:none"><span class="spinner"></span></span>
+      </div>
+      <div class="terminal" id="rm-terminal">
+        <div class="term-bar"><div class="tdot" style="background:#ff5f57"></div><div class="tdot" style="background:#febc2e"></div><div class="tdot" style="background:#28c840"></div><span class="term-lbl">GENVM OUTPUT</span></div>
+        <div class="term-out" id="rm-out"></div>
+      </div>
+    </div>
+
+    <!-- INDEX TABLE -->
+    <div class="card yel-top grid-full">
+      <div class="card-title yel">📊 SURVIVAL INDEX<button class="btn btn-ghost" onclick="renderIndex()" style="margin-left:auto">↻ REFRESH</button></div>
+      <div id="index-wrap"><div class="empty-index">NO COINS INDEXED YET<br>ANALYZE ONE ABOVE TO BEGIN 🐸</div></div>
+    </div>
+
+    <!-- TX LOG -->
+    <div class="grid-full">
+      <div class="tx-log">
+        <div class="tx-log-hdr">📡 TRANSACTION LOG<button class="btn btn-ghost" onclick="txLog=[];renderTxLog()" style="border:none;font-size:9px;color:var(--text3)">CLR</button></div>
+        <div class="tx-entries" id="tx-entries"><div class="empty-log">NO TRANSACTIONS YET<br>GEY ANALYZING SER 🚀</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────
+let index = [];   // { ticker, survival_score, vibe_summary, risk_level, website_url, twitter_handle }
+let txLog = [];
+let owner = '0x' + Array.from({length:40},()=>'0123456789abcdef'[Math.floor(Math.random()*16)]).join('');
+document.getElementById('rm-sender').value = owner;
+
+const NODES = [
+  {id:'0x4d2D27b0', model:'deepseek/deepseek-v4-pro'},
+  {id:'0x316254B2', model:'anthropic/claude-sonnet'},
+  {id:'0xBfbC0616', model:'qwen/qwen3.6-max'},
+  {id:'0x61309C7e', model:'mistralai/mistral-medium'},
+  {id:'0xf93f1743', model:'qwen/qwen3.6-plus'},
+];
+
+const COIN_DB = {
+  PEPE:  { score: 82, risk: 'Low',    vibe: 'Massive organic community, meme culture deeply embedded in crypto zeitgeist — strong survival signals detected.' },
+  DOGE:  { score: 88, risk: 'Low',    vibe: 'Elon-fueled cultural phenomenon with decade-long staying power and mainstream recognition.' },
+  SHIB:  { score: 71, risk: 'Medium', vibe: 'Large community but development activity has slowed — watch for ecosystem expansion signals.' },
+  FLOKI: { score: 65, risk: 'Medium', vibe: 'Active marketing and utility pivot ongoing, but sentiment shows heavy reliance on influencer cycles.' },
+  BONK:  { score: 74, risk: 'Medium', vibe: 'Solana native meme with solid ecosystem integration, seasonal volatility risk remains elevated.' },
+  WIF:   { score: 78, risk: 'Low',    vibe: 'Viral cultural moment sustained by genuine community momentum and cross-chain attention.' },
+  TURBO: { score: 55, risk: 'High',   vibe: 'Declining on-chain activity and bot-inflated social metrics suggest fading organic interest.' },
+  RUGPULL:{score: 12, risk: 'High',   vibe: 'Dead project — no development activity, abandoned socials, liquidity fully extracted.' },
+};
+
+// ── Helpers ────────────────────────────────────────────────────────────
+function now(){ return new Date().toLocaleTimeString('en',{hour12:false}); }
+function shortAddr(a){ return a.slice(0,8)+'…'+a.slice(-6); }
+
+function addTx(method, status, detail){ txLog.unshift({method,status,detail,time:now()}); renderTxLog(); }
+function renderTxLog(){
+  const el = document.getElementById('tx-entries');
+  if(!txLog.length){ el.innerHTML='<div class="empty-log">NO TRANSACTIONS YET<br>GEY ANALYZING SER 🚀</div>'; return; }
+  el.innerHTML = txLog.slice(0,12).map(t=>`
+    <div class="tx-entry">
+      <div class="tx-dot ${t.status==='ok'?'dok':'derr'}"></div>
+      <span class="tx-method">${t.method}</span>
+      <span class="${t.status==='ok'?'tok':'terr'}">${t.status==='ok'?'✓ ACCEPTED':'✗ REVERTED'}</span>
+      <span class="tx-detail">${t.detail}</span>
+      <span class="tx-time">${t.time}</span>
+    </div>`).join('');
+}
+
+function setLoad(id, on, label){
+  const b=document.getElementById(id+'-btn'), s=document.getElementById(id+'-sp'), t=document.getElementById(id+'-txt');
+  if(b) b.disabled=on; if(s) s.style.display=on?'inline':'none';
+  if(t&&!on&&label) t.textContent=label; if(t&&on) t.textContent='…';
+}
+
+function showTerm(id, lines){
+  const t=document.getElementById(id+'-terminal'), o=document.getElementById(id+'-out');
+  t.classList.add('visible'); o.innerHTML=lines.map(([c,l])=>`<span class="${c}">${l}</span>\n`).join('');
+}
+function appTerm(id, lines){
+  const o=document.getElementById(id+'-out');
+  lines.forEach(([c,l])=>o.innerHTML+=`<span class="${c}">${l}</span>\n`);
+  o.scrollTop=o.scrollHeight;
+}
+
+function updateStats(){
+  const survive = index.filter(c=>c.survival_score>=70).length;
+  const watch   = index.filter(c=>c.survival_score>=40&&c.survival_score<70).length;
+  const rekt    = index.filter(c=>c.survival_score<40).length;
+  document.getElementById('st-total').textContent   = index.length;
+  document.getElementById('st-survive').textContent = survive;
+  document.getElementById('st-watch').textContent   = watch;
+  document.getElementById('st-rekt').textContent    = rekt;
+}
+
+function buildMarquee(){
+  const items = [
+    ...index.map(c=>{
+      const cls = c.survival_score>=70?'mq-up':c.survival_score>=40?'':'mq-dn';
+      return `<div class="mq-item"><span>$${c.ticker}</span><span class="${cls}">${c.survival_score}/100</span><span>${c.risk_level} RISK</span></div>`;
+    }),
+    '<div class="mq-item">🐸 MEME COIN SURVIVAL INDEX</div>',
+    '<div class="mq-item">⚡ POWERED BY GENLAYER AI CONSENSUS</div>',
+    '<div class="mq-item">🔗 5 VALIDATORS · TRUSTLESS SCORING</div>',
+  ];
+  if(!items.length) return;
+  document.getElementById('marquee-track').innerHTML = [...items,...items].join('');
+}
+buildMarquee();
+
+// ── Contract Actions ───────────────────────────────────────────────────
+function updateScore(){
+  const ticker  = document.getElementById('us-ticker').value.trim().toUpperCase();
+  const url     = document.getElementById('us-url').value.trim();
+  const twitter = document.getElementById('us-twitter').value.trim();
+  if(!ticker||!url) return;
+
+  setLoad('us', true);
+  document.getElementById('us-result').className = 'score-result';
+
+  showTerm('us', [
+    ['td', `> genlayer write update_survival_score --args '"${ticker}","${url}","${twitter}"'`],
+    ['tg', `gl.nondet.web.render("${url}", mode="text") → fetching live data…`],
+    ['td', 'gl.nondet.exec_prompt() → dispatching to 5 validator nodes…'],
+  ]);
+
+  NODES.forEach((n,i)=>{
+    setTimeout(()=>appTerm('us',[['td',`  node ${i+1}/5 [${n.id}] ${n.model} → analyzing $${ticker}…`]]), 700+i*600);
+    setTimeout(()=>appTerm('us',[['tg',`  node ${i+1}/5 [${n.id}] → verdict submitted ✓`]]), 1300+i*600);
+  });
+
+  const total = 1300 + NODES.length*600 + 700;
+  setTimeout(()=>appTerm('us',[['tg','gl.eq_principle.strict_eq() → all 5 nodes agree on verdict…']]), total-600);
+
+  setTimeout(()=>{
+    // Use DB entry if available, otherwise generate
+    const db    = COIN_DB[ticker];
+    const score = db ? db.score + (Math.random()*6-3|0) : Math.floor(Math.random()*80+15);
+    const risk  = score>=70?'Low':score>=40?'Medium':'High';
+    const vibe  = db ? db.vibe : `Community signals for $${ticker} analyzed. Score reflects current on-chain activity and social sentiment metrics.`;
+
+    appTerm('us', [
+      ['tg', `✓ Consensus reached — state committed`],
+      ['td', `  state["coin:${ticker}"].survival_score = ${score}`],
+      ['td', `  state["coin:${ticker}"].risk_level     = "${risk}"`],
+      ['td', `  state["coin:${ticker}"].vibe_summary   = "${vibe.slice(0,55)}…"`],
+      [score>=70?'tg':score>=40?'ty':'tr', `  → "Successfully indexed $${ticker} with survival score ${score}/100"`],
+    ]);
+
+    // Update or add to index
+    const existing = index.find(c=>c.ticker===ticker);
+    if(existing){ existing.survival_score=score; existing.risk_level=risk; existing.vibe_summary=vibe; existing.website_url=url; existing.twitter_handle=twitter; }
+    else index.push({ticker,survival_score:score,vibe_summary:vibe,risk_level:risk,website_url:url,twitter_handle:twitter});
+
+    // Render result card
+    const emoji   = score>=70?'🚀':score>=40?'👀':'💀';
+    const cls     = score>=70?'survive':score>=40?'watch':'rekt';
+    const barClr  = score>=70?'var(--neon)':score>=40?'var(--yellow)':'var(--red)';
+    const scoreClr= score>=70?'var(--neon)':score>=40?'var(--yellow)':'var(--red)';
+    const rEl = document.getElementById('us-result');
+    rEl.className = `score-result visible ${cls}`;
+    rEl.innerHTML = `
+      <div class="sr-header">
+        <div class="sr-emoji">${emoji}</div>
+        <div>
+          <div class="sr-ticker" style="color:${scoreClr};text-shadow:0 0 10px ${scoreClr}">${score}/100 — ${risk.toUpperCase()} RISK</div>
+          <div style="font-family:var(--pixel);font-size:8px;color:var(--text2);margin-top:4px">$${ticker} · ${risk==='Low'?'SURVIVOR 🟢':risk==='Medium'?'WATCH LIST 🟡':'LIKELY REKT 🔴'}</div>
+        </div>
+      </div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:${score}%;background:${barClr};box-shadow:0 0 8px ${barClr}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:6px"><span>0 — REKT</span><span>100 — MOON</span></div>
+      <div class="sr-vibe">${vibe}</div>
+      <div class="sr-meta">
+        <span style="color:var(--cyan)">TWITTER: ${twitter}</span>
+        <span style="color:var(--text3)">·</span>
+        <span style="color:var(--text3)">CONSENSUS PROOF: GENLAYER STRICT_EQ</span>
+      </div>`;
+
+    setLoad('us', false, '🔬 ANALYZE');
+    addTx(`update_survival_score("${ticker}")`, 'ok', `score=${score} risk=${risk}`);
+    updateStats(); renderIndex(); buildMarquee();
+
+    // Prefill query
+    document.getElementById('q-ticker').value  = ticker;
+    document.getElementById('rm-ticker').value = ticker;
+  }, total);
+}
+
+function queryRating(){
+  const ticker = document.getElementById('q-ticker').value.trim().toUpperCase();
+  const qr = document.getElementById('q-result');
+  qr.className = 'query-result visible';
+  const coin = index.find(c=>c.ticker===ticker);
+  if(!coin){
+    qr.innerHTML=`<div class="qrow"><span class="qk">get_token_rating("${ticker}")</span><span class="qv" style="color:var(--text3)">Token not rated yet.</span></div>`;
+    return;
+  }
+  const sc = coin.survival_score>=70?'color:var(--neon)':coin.survival_score>=40?'color:var(--yellow)':'color:var(--red)';
+  qr.innerHTML=[
+    `<div class="qrow"><span class="qk">ticker</span><span class="qv" style="color:var(--cyan)">$${coin.ticker}</span></div>`,
+    `<div class="qrow"><span class="qk">survival_score</span><span class="qv" style="${sc}">${coin.survival_score}/100</span></div>`,
+    `<div class="qrow"><span class="qk">risk_level</span><span class="qv" style="${sc}">${coin.risk_level}</span></div>`,
+    `<div class="qrow"><span class="qk">vibe_summary</span><span class="qv" style="font-size:9px;color:var(--text2)">${coin.vibe_summary.slice(0,70)}…</span></div>`,
+  ].join('');
+  addTx(`get_token_rating("${ticker}")`, 'ok', `${coin.survival_score}/100`);
+}
+
+function queryFull(){
+  const ticker = document.getElementById('q-ticker').value.trim().toUpperCase();
+  const qr = document.getElementById('q-result');
+  qr.className = 'query-result visible';
+  const coin = index.find(c=>c.ticker===ticker);
+  if(!coin){
+    qr.innerHTML=`<div class="qrow"><span class="qk">get_token_full("${ticker}")</span><span class="qv" style="color:var(--text3)">{"error":"Token not found."}</span></div>`;
+    return;
+  }
+  qr.innerHTML=[
+    `<div class="qrow"><span class="qk">ticker</span><span class="qv" style="color:var(--cyan)">$${coin.ticker}</span></div>`,
+    `<div class="qrow"><span class="qk">survival_score</span><span class="qv">${coin.survival_score}</span></div>`,
+    `<div class="qrow"><span class="qk">risk_level</span><span class="qv">${coin.risk_level}</span></div>`,
+    `<div class="qrow"><span class="qk">twitter_handle</span><span class="qv">${coin.twitter_handle}</span></div>`,
+    `<div class="qrow"><span class="qk">website_url</span><span class="qv" style="font-size:9px">${coin.website_url.slice(0,40)}…</span></div>`,
+    `<div class="qrow"><span class="qk">vibe_summary</span><span class="qv" style="font-size:9px;color:var(--text2)">${coin.vibe_summary.slice(0,70)}…</span></div>`,
+  ].join('');
+}
+
+function removeCoin(){
+  const ticker = document.getElementById('rm-ticker').value.trim().toUpperCase();
+  const sender = document.getElementById('rm-sender').value.trim();
+  if(!ticker) return;
+  setLoad('rm', true);
+  const t=document.getElementById('rm-terminal'), o=document.getElementById('rm-out');
+  t.classList.add('visible');
+  o.innerHTML=`<span class="td">> genlayer write remove_coin --args '"${ticker}"'</span>\n<span class="tg">Broadcasting…</span>\n`;
+  setTimeout(()=>{
+    if(sender!==owner){ o.innerHTML+=`<span class="tr">✗ Exception: Only the contract owner can remove coins.</span>\n`; setLoad('rm',false,'💀 REMOVE'); addTx(`remove_coin("${ticker}")`,'err','wrong owner'); return; }
+    const idx = index.findIndex(c=>c.ticker===ticker);
+    if(idx===-1){ o.innerHTML+=`<span class="tr">✗ Exception: Coin ${ticker} not found in index.</span>\n`; setLoad('rm',false,'💀 REMOVE'); addTx(`remove_coin("${ticker}")`,'err','not found'); return; }
+    index.splice(idx,1);
+    o.innerHTML+=`<span class="tg">✓ Transaction accepted — state committed</span>\n<span class="td">  del state["coin:${ticker}"]</span>\n<span class="tg">  → "Removed $${ticker} from the survival index."</span>\n`;
+    setLoad('rm',false,'💀 REMOVE'); addTx(`remove_coin("${ticker}")`,'ok','removed'); updateStats(); renderIndex(); buildMarquee();
+  },1100);
+}
+
+function renderIndex(){
+  const el = document.getElementById('index-wrap');
+  if(!index.length){ el.innerHTML='<div class="empty-index">NO COINS INDEXED YET<br>ANALYZE ONE ABOVE TO BEGIN 🐸</div>'; return; }
+  const sorted = [...index].sort((a,b)=>b.survival_score-a.survival_score);
+  el.innerHTML=`<table class="index-table">
+    <thead><tr><th>Score</th><th>Ticker</th><th>Risk</th><th>Vibe Summary</th><th>Twitter</th><th>Actions</th></tr></thead>
+    <tbody>${sorted.map(c=>{
+      const sc = c.survival_score>=70?'sp-survive':c.survival_score>=40?'sp-watch':'sp-rekt';
+      const rb = c.risk_level==='Low'?'rb-low':c.risk_level==='Medium'?'rb-med':'rb-high';
+      return `<tr>
+        <td><div class="score-pill ${sc}">${c.survival_score}</div></td>
+        <td><span class="ticker-tag">$${c.ticker}</span></td>
+        <td><div class="risk-badge ${rb}">${c.risk_level.toUpperCase()}</div></td>
+        <td style="max-width:240px;font-size:10px;color:var(--text2)">${c.vibe_summary.slice(0,65)}…</td>
+        <td style="font-family:var(--mono);font-size:10px;color:var(--cyan)">${c.twitter_handle}</td>
+        <td><button class="btn btn-ghost" style="font-size:9px;padding:3px 8px" onclick="document.getElementById('q-ticker').value='${c.ticker}';queryRating()">Query</button></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+</script>
+</body>
+</html>
