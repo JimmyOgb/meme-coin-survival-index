@@ -3,8 +3,16 @@
   "version": "1.0.0",
   "description": "GenLayer Intelligent Contract that scores meme coin survival probability using live web data and multi-node AI consensus.",
   "keywords": [
-    "genlayer", "meme-coin", "survival-index", "blockchain",
-    "ai", "consensus", "web3", "defi", "oracle", "degen"
+    "genlayer",
+    "meme-coin",
+    "survival-index",
+    "blockchain",
+    "ai",
+    "consensus",
+    "web3",
+    "defi",
+    "oracle",
+    "degen"
   ],
   "homepage": "https://studio.genlayer.com/?import-contract=0x3b241AC46F91F35a4948F31C8d5FC049536b4b54",
   "repository": {
@@ -16,6 +24,11 @@
     "dev": "npx serve frontend/",
     "start": "npx serve frontend/",
     "deploy:netlify": "netlify deploy --prod --dir frontend/",
-    "deploy:vercel": "vercel --prod"
+    "deploy:vercel": "vercel --prod",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.105.0"
   }
 }
